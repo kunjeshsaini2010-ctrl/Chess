@@ -1,0 +1,112 @@
+:root {
+    --bg-dark: #0f172a; --bg-light: #f1f5f9;
+    --card-dark: rgba(30, 41, 59, 0.7); --card-light: rgba(255, 255, 255, 0.7);
+    --text-dark: #f8fafc; --text-light: #0f172a;
+    --gold: #fbbf24; --gold-dark: #d97706;
+    --blue: #3b82f6; --blue-dark: #1d4ed8;
+    
+    /* Board Themes */
+    --board-light-classic: #f0d9b5; --board-dark-classic: #b58863;
+    --board-light-ocean: #93c5fd; --board-dark-ocean: #2563eb;
+    --board-light-midnight: #94a3b8; --board-dark-midnight: #334155;
+    
+    --highlight: rgba(251, 191, 36, 0.5);
+    --check: rgba(239, 68, 68, 0.7);
+    --hint: rgba(59, 130, 246, 0.4);
+}
+
+[data-theme="dark"] {
+    --bg-color: var(--bg-dark);
+    --card-bg: var(--card-dark);
+    --text-color: var(--text-dark);
+}
+[data-theme="light"] {
+    --bg-color: var(--bg-light);
+    --card-bg: var(--card-light);
+    --text-color: var(--text-light);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-color); color: var(--text-color);
+    height: 100vh; overflow: hidden; display: flex; justify-content: center; align-items: center;
+    transition: background 0.3s, color 0.3s;
+}
+
+.glass-container {
+    width: 100%; max-width: 500px; height: 100%; max-height: 900px;
+    position: relative; overflow: hidden;
+}
+
+.screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+}
+.screen.active { opacity: 1; pointer-events: auto; }
+
+.glass-card {
+    background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Typography & Buttons */
+h1 { font-size: 2.5rem; margin-bottom: 2rem; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h2 { margin-bottom: 1.5rem; }
+.logo-container { text-align: center; }
+.logo { font-size: 5rem; color: var(--gold); text-shadow: 0 4px 15px rgba(251, 191, 36, 0.4); }
+
+.btn {
+    width: 80%; padding: 15px; margin: 10px 0; border: none; border-radius: 12px;
+    font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #000; box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3); }
+.btn-secondary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+.btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+.btn-icon { background: rgba(255,255,255,0.1); color: var(--text-color); }
+.btn-small { padding: 8px 16px; border: none; border-radius: 8px; background: rgba(255,255,255,0.1); color: var(--text-color); cursor: pointer; }
+
+/* Chess Board */
+.game-header { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.board-container { position: relative; width: 100%; max-width: 400px; aspect-ratio: 1; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.chessboard { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+
+.square { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; cursor: pointer; position: relative; }
+.square.light { background-color: var(--board-light, var(--board-light-classic)); color: #000; }
+.square.dark { background-color: var(--board-dark, var(--board-dark-classic)); color: #000; }
+.square.highlight { background-color: var(--highlight) !important; }
+.square.hint::after { content: ''; position: absolute; width: 30%; height: 30%; background: var(--hint); border-radius: 50%; }
+.square.check { background-color: var(--check) !important; }
+
+/* Pieces */
+.piece { cursor: grab; text-shadow: 0 2px 5px rgba(0,0,0,0.4); font-family: "Segoe UI Symbol", Arial, sans-serif; transition: transform 0.2s; }
+.piece:active { cursor: grabbing; transform: scale(1.2); }
+.piece.white { color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.piece.black { color: #000000; text-shadow: 0 1px 2px rgba(255,255,255,0.5); }
+
+/* Controls & UI */
+.game-controls { display: flex; gap: 15px; margin-top: 20px; }
+.game-controls .btn-icon { font-size: 1.5rem; padding: 10px 20px; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+.captured-pieces { height: 30px; display: flex; gap: 5px; font-size: 1.2rem; align-items: center; width: 100%; padding: 0 10px; color: var(--text-color); }
+.status-msg { margin-top: 10px; font-weight: bold; font-size: 1.2rem; color: var(--gold); text-align: center; height: 25px; }
+.mt-auto { margin-top: auto; }
+
+/* Modals & Inputs */
+.setting-group { width: 100%; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+select { padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.2); color: var(--text-color); border: 1px solid rgba(255,255,255,0.2); outline: none; }
+select option { background: var(--bg-dark); color: #fff; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; width: 100%; margin-bottom: 20px; }
+.stat-box { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; text-align: center; }
+.stat-box span { font-size: 0.9rem; opacity: 0.8; }
+.stat-box h3 { font-size: 1.5rem; color: var(--gold); margin-top: 5px; }
+
+.modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 100; }
+.modal.hidden { display: none; }
+.modal-content { padding: 20px; text-align: center; display: flex; flex-direction: column; gap: 15px; }
+.promo-options { display: flex; gap: 10px; justify-content: center; font-size: 3rem; }
+.promo-options span { cursor: pointer; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; transition: transform 0.2s; }
+.promo-options span:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }

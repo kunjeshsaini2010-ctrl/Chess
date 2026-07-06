@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Royal Chess</title>
+    <meta name="description" content="Premium 2D Chess Web Application">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="glass-container">
+        <div id="main-menu" class="screen active glass-card">
+            <div class="logo-container">
+                <div class="logo">♔</div>
+                <h1>Royal Chess</h1>
+            </div>
+            <button class="btn btn-primary" onclick="app.startGame('ai')">Play vs AI</button>
+            <button class="btn btn-secondary" onclick="app.startGame('local')">Two Player Local</button>
+            <button id="btn-continue" class="btn btn-outline" onclick="app.continueGame()" style="display:none;">Continue Game</button>
+            <button class="btn btn-icon" onclick="app.showScreen('settings-screen')">⚙️ Settings</button>
+            <button class="btn btn-icon" onclick="app.showScreen('stats-screen')">📊 Statistics</button>
+        </div>
+
+        <div id="game-screen" class="screen glass-card">
+            <div class="game-header">
+                <button class="btn-small" onclick="app.showScreen('main-menu')">Back</button>
+                <div class="status-indicator">
+                    <span id="turn-indicator">White's Turn</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <button class="btn-small" onclick="app.toggleSettingsModal()">⚙️</button>
+            </div>
+
+            <div class="captured-pieces" id="captured-top"></div>
+            
+            <div class="board-container">
+                <div id="chessboard" class="chessboard"></div>
+                <div id="promotion-modal" class="modal hidden">
+                    <div class="modal-content glass-card">
+                        <h3>Promote Pawn</h3>
+                        <div id="promotion-options" class="promo-options"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="captured-pieces" id="captured-bottom"></div>
+
+            <div class="game-controls">
+                <button class="btn-icon" onclick="app.undoMove()" title="Undo">↩️</button>
+                <button class="btn-icon" onclick="app.redoMove()" title="Redo">↪️</button>
+                <button class="btn-icon" onclick="app.flipBoard()" title="Flip Board">🔃</button>
+                <button class="btn-icon" onclick="app.toggleMute()" id="mute-btn" title="Mute/Unmute">🔊</button>
+            </div>
+            <div id="game-status-msg" class="status-msg"></div>
+        </div>
+
+        <div id="settings-screen" class="screen glass-card">
+            <h2>Settings</h2>
+            <div class="setting-group">
+                <label>AI Level:</label>
+                <select id="ai-level" onchange="app.saveSettings()">
+                    <option value="1">Level 1 - Beginner</option>
+                    <option value="2">Level 2 - Easy</option>
+                    <option value="3">Level 3 - Casual</option>
+                    <option value="4">Level 4 - Intermediate</option>
+                    <option value="5">Level 5 - Advanced</option>
+                    <option value="6">Level 6 - Expert</option>
+                    <option value="7">Level 7 - Master</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Theme:</label>
+                <select id="app-theme" onchange="app.saveSettings()">
+                    <option value="dark">Dark Mode</option>
+                    <option value="light">Light Mode</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>Board Style:</label>
+                <select id="board-theme" onchange="app.saveSettings()">
+                    <option value="classic">Classic Wood</option>
+                    <option value="ocean">Ocean Blue</option>
+                    <option value="midnight">Midnight</option>
+                </select>
+            </div>
+            <button class="btn btn-primary mt-auto" onclick="app.showScreen('main-menu')">Save & Back</button>
+        </div>
+
+        <div id="stats-screen" class="screen glass-card">
+            <h2>Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box"><span>Wins</span><h3 id="stat-wins">0</h3></div>
+                <div class="stat-box"><span>Losses</span><h3 id="stat-losses">0</h3></div>
+                <div class="stat-box"><span>Draws</span><h3 id="stat-draws">0</h3></div>
+                <div class="stat-box"><span>Win Rate</span><h3 id="stat-rate">0%</h3></div>
+                <div class="stat-box"><span>Best Streak</span><h3 id="stat-streak">0</h3></div>
+                <div class="stat-box"><span>Play Time</span><h3 id="stat-time">0h 0m</h3></div>
+            </div>
+            <button class="btn btn-primary mt-auto" onclick="app.showScreen('main-menu')">Back</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
